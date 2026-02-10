@@ -1,0 +1,14 @@
+package com.example.employeemanagement.repository;
+
+import com.example.employeemanagement.entity.Employee;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.Collection;
+import java.util.Optional;
+
+public interface EmployeeRepository extends JpaRepository<Employee, Long>  {
+
+    Optional<Employee> findByEmail(String email);
+
+    Collection<Object> findByActiveTrue();
+}
